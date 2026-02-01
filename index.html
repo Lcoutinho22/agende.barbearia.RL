@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Barbearia RL | Agendamento Online</title>
+    <meta name="description" content="Agende seu horário na Barbearia RL. Cortes clássicos, barba e navalhado. Tradição e estilo.">
+    
+    <meta property="og:image" content="image_3.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- PALETA "BARBEARIA RL" (Dourado & Cinza Chumbo) --- */
+        :root {
+            --bg-color: #121212;          
+            --card-bg: rgba(25, 25, 25, 0.95);
+            
+            /* Dourados */
+            --gold-main: #c9a260;         
+            --gold-dark: #9e7c42;         
+            
+            /* Textos */
+            --text-light: #e0e0e0;        
+            --text-muted: #a0a0a0;
+            --charcoal-text: #2a2a2a;
+            
+            /* Gradientes */
+            --gold-gradient: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
+            --btn-gradient: linear-gradient(45deg, var(--gold-dark), var(--gold-main));
+            
+            /* UI */
+            --accent-color: var(--gold-main); 
+            --border-color: rgba(201, 162, 96, 0.3);
+            --input-bg: #1a1a1a;
+            --shadow: 0 10px 30px rgba(0,0,0,0.9);
+            
+            --main-font: 'Montserrat', sans-serif;
+        }
+
+        /* Light Theme */
+        body.light-theme {
+            --bg-color: #f4f4f4;
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-light: var(--charcoal-text);
+            --text-muted: #666;
+            --input-bg: #e8e8e8;
+            --border-color: rgba(201, 162, 96, 0.4);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--main-font); transition: all 0.3s ease; }
+        a { text-decoration: none !important; color: inherit; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: url('./WhatsApp\ Image\ 2026-02-01\ at\ 16.14.48.jpeg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            color: var(--text-light); padding: 20px 0; overflow-x: hidden;
+        }
+
+        .glass-card {
+            width: 100%; max-width: 420px; position: relative;
+            background: var(--card-bg); 
+            border: 1px solid var(--border-color); box-shadow: var(--shadow);
+            border-radius: 20px; padding: 40px 20px; text-align: center; overflow: hidden;
+        }
+
+        .theme-toggle {
+            position: absolute; top: 20px; right: 20px;
+            background: transparent; border: 1px solid var(--border-color);
+            color: var(--accent-color); width: 35px; height: 35px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;
+        }
+
+        /* --- HEADER --- */
+        .profile-img {
+            width: auto; height: 120px; object-fit: contain;
+            border-radius: 50%;
+            margin-bottom: 15px; filter: drop-shadow(0 0 8px rgba(201, 162, 96, 0.2));
+        }
+        
+        h1 { 
+            font-weight: 900; font-size: 2.2rem; letter-spacing: 1px; margin-bottom: 5px; 
+            background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+        body.light-theme h1 { background: none; -webkit-text-fill-color: initial; color: var(--charcoal-text); }
+        
+        .slogan { font-size: 0.85rem; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 25px; border-bottom: 2px solid var(--border-color); display: inline-block; padding-bottom: 10px; font-weight: 600; }
+
+        /* --- BOTÕES TOPO --- */
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .btn-action {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px;
+            display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--text-light); font-size: 0.8rem; font-weight: 600;
+        }
+        .btn-action:hover { background: var(--accent-color); color: var(--bg-color); transform: translateY(-3px); border-color: transparent; }
+        .btn-action i { font-size: 1.3rem; margin-bottom: 5px; color: var(--accent-color); }
+        .btn-action:hover i { color: var(--bg-color); }
+
+        /* --- TÍTULOS --- */
+        .section-title { 
+            text-align: left; font-weight: 900; font-size: 1.3rem; 
+            color: var(--text-light); margin-bottom: 15px; padding-left: 10px; 
+            border-left: 4px solid var(--accent-color); margin-top: 35px; text-transform: uppercase;
+        }
+        .section-title:first-of-type { margin-top: 0; }
+        body.light-theme .section-title { color: var(--charcoal-text); }
+
+        /* --- SERVIÇOS --- */
+        .carousel-container { position: relative; width: 100%; margin-bottom: 20px; }
+        .carousel-track { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+        .carousel-track::-webkit-scrollbar { display: none; }
+
+        .service-card {
+            min-width: 150px; height: 200px; border-radius: 12px; overflow: hidden; position: relative; 
+            border: 1px solid var(--border-color); flex-shrink: 0; background: var(--input-bg);
+        }
+        .service-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.2); transition: 0.5s; }
+        .service-card:hover img { transform: scale(1.1); filter: grayscale(0%); }
+        
+        .service-info { 
+            position: absolute; bottom: 0; left: 0; width: 100%; 
+            background: linear-gradient(to top, #000, transparent); padding: 12px; text-align: left;
+        }
+        .service-info h3 { color: #fff; font-size: 0.9rem; margin-bottom: 3px; font-weight: 700; text-transform: uppercase; }
+        .service-info span { color: var(--accent-color); font-size: 0.8rem; font-weight: 800; }
+
+        /* --- CTA MEIO --- */
+        .cta-middle-box {
+            background: var(--input-bg); border: 1px solid var(--border-color); 
+            border-radius: 15px; padding: 30px 20px; margin-bottom: 30px; text-align: center;
+        }
+        .cta-middle-title { color: var(--accent-color); font-size: 1.1rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
+        .cta-middle-text { font-size: 0.9rem; margin-bottom: 20px; opacity: 0.8; }
+        
+        .btn-schedule-main {
+            width: 100%; background: var(--btn-gradient); color: var(--bg-color); font-weight: 800; padding: 15px; 
+            border: none; border-radius: 50px; text-transform: uppercase; font-size: 0.9rem; cursor: pointer; 
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 5px 20px rgba(201, 162, 96, 0.3); transition: all 0.3s;
+        }
+        .btn-schedule-main:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(201, 162, 96, 0.5); filter: brightness(1.1); }
+
+        /* --- FEEDBACK --- */
+        .feedback-section { margin-bottom: 30px; overflow: hidden; position: relative; }
+        .feedback-section::before { content: ""; position: absolute; top: 0; left: 0; width: 30px; height: 100%; background: linear-gradient(to right, var(--card-bg), transparent); z-index: 2; pointer-events: none; }
+        .feedback-section::after { content: ""; position: absolute; top: 0; right: 0; width: 30px; height: 100%; background: linear-gradient(to left, var(--card-bg), transparent); z-index: 2; pointer-events: none; }
+        .feedback-track { display: flex; gap: 15px; width: max-content; animation: scrollLoop 35s linear infinite; }
+        .feedback-track:hover { animation-play-state: paused; }
+        .feedback-card { 
+            min-width: 280px; width: 280px; background: var(--input-bg);
+            border: 1px solid var(--border-color); border-radius: 15px; padding: 20px; 
+            text-align: left; flex-shrink: 0;
+        }
+        @keyframes scrollLoop { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .stars { color: var(--accent-color); margin-bottom: 10px; font-size: 0.85rem; }
+        .feedback-text { font-style: italic; color: var(--text-light); font-size: 0.9rem; line-height: 1.5; font-weight: 500; }
+        body.light-theme .feedback-text { color: var(--charcoal-text); }
+        .feedback-author { text-align: right; color: var(--accent-color); font-size: 0.8rem; font-weight: 800; margin-top: 15px; text-transform: uppercase; }
+
+        /* --- FAQ SECTION (NOVO) --- */
+        .faq-container { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+        .faq-item {
+            background: var(--input-bg); border: 1px solid var(--border-color);
+            border-radius: 12px; overflow: hidden; text-align: left;
+        }
+        .faq-item summary {
+            padding: 15px; font-weight: 700; cursor: pointer; color: var(--text-light);
+            list-style: none; position: relative; font-size: 0.9rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; } /* Esconde a seta padrão */
+        body.light-theme .faq-item summary { color: var(--charcoal-text); }
+        
+        .faq-item summary::after { content: '+'; font-weight: 900; color: var(--accent-color); font-size: 1.2rem; }
+        .faq-item[open] summary::after { content: '-'; }
+        
+        .faq-item p {
+            padding: 0 15px 15px 15px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;
+        }
+
+        /* --- CTA FINAL --- */
+        .cta-final-container { margin-top: 40px; margin-bottom: 20px; }
+        .cta-final-box {
+            display: block; position: relative; overflow: hidden;
+            background: linear-gradient(135deg, #1a1a1a, #252525);
+            border: 2px solid var(--accent-color); border-radius: 20px; padding: 30px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5); text-align: center;
+        }
+        .cta-final-box:hover { transform: translateY(-5px); border-color: var(--gold-dark); }
+        .cta-final-box::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(201, 162, 96, 0.2), transparent);
+            transform: skewX(-25deg); transition: 0.7s;
+        }
+        .cta-final-box:hover::after { left: 150%; }
+        .cta-final-title { color: var(--gold-main); font-size: 1.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 5px; }
+        .cta-final-sub { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px; font-weight: 600; }
+        .cta-final-btn { 
+            background: var(--accent-color); color: var(--bg-color); padding: 12px 35px; border-radius: 30px; 
+            font-weight: 800; text-transform: uppercase; display: inline-block; 
+        }
+
+        /* --- FOOTER --- */
+        .footer { border-top: 1px solid var(--border-color); padding-top: 25px; font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
+        .social-links a { 
+            width: 45px; height: 45px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent-color); font-size: 1.2rem; transition: 0.3s;
+        }
+        .social-links a:hover { background: var(--accent-color); color: var(--bg-color); transform: translateY(-5px); border-color: transparent; }
+
+    </style>
+</head>
+<body>
+
+    <main class="glass-card">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema"><i class="fas fa-adjust"></i></button>
+
+        <header class="profile-section">
+            <img src="./WhatsApp Image 2026-02-01 at 16.14.48.jpeg" alt="Logo Barbearia RL" class="profile-img">
+            <h1>BARBEARIA RL</h1>
+            <p class="slogan">Tradição e Estilo em Cada Corte</p>
+        </header>
+
+        <nav class="action-grid">
+            <a href="https://seu-link-de-agendamento.com.br" target="_blank" class="btn-action"><i class="far fa-calendar-check"></i> Agendar Agora</a>
+            <a href="#" class="btn-action"><i class="fas fa-map-marker-alt"></i> Localização</a>
+        </nav>
+
+        <section aria-labelledby="services-title">
+            <h2 id="services-title" class="section-title">Nossos Serviços</h2>
+            <div class="carousel-container">
+                <div class="carousel-track">
+                    <article class="service-card"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=2070&auto=format&fit=crop"><div class="service-info"><h3>Corte Clássico</h3><span>R$ 50,00</span></div></article>
+                    <article class="service-card"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop"><div class="service-info"><h3>Barba Completa</h3><span>R$ 40,00</span></div></article>
+                    <article class="service-card"><img src="https://images.unsplash.com/photo-1599351431202-6e0005a7837f?q=80&w=1968&auto=format&fit=crop"><div class="service-info"><h3>Acabamento</h3><span>R$ 25,00</span></div></article>
+                    <article class="service-card"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=2070&auto=format&fit=crop"><div class="service-info"><h3>Combo RL</h3><span>R$ 80,00</span></div></article>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="booking-title">
+            <h2 id="booking-title" class="section-title">Agendamento Online</h2>
+            <div class="cta-middle-box">
+                <h3 class="cta-middle-title">Sem filas, sem espera</h3>
+                <p class="cta-middle-text">Acesse nossa agenda digital e escolha o melhor horário para você.</p>
+                <a href="https://seu-link-de-agendamento.com.br" target="_blank" class="btn-schedule-main">
+                    <i class="far fa-calendar-alt"></i> Acessar Agenda
+                </a>
+            </div>
+        </section>
+
+        <section aria-labelledby="reviews-title">
+            <h2 id="reviews-title" class="section-title">Feedback dos Clientes</h2>
+            <div class="feedback-section">
+                <div class="feedback-track">
+                    <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"Profissionais de primeira! O corte ficou exatamente como eu pedi."</p><span class="feedback-author">— Ricardo M.</span></div>
+                    <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"Melhor barbearia da região. A barba na toalha quente é sensacional."</p><span class="feedback-author">— Felipe Costa</span></div>
+                    <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"Atendimento nota 10. Pontuais e muito habilidosos."</p><span class="feedback-author">— João Paulo</span></div>
+                    <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"Profissionais de primeira! O corte ficou exatamente como eu pedi."</p><span class="feedback-author">— Ricardo M.</span></div>
+                    <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"Melhor barbearia da região. A barba na toalha quente é sensacional."</p><span class="feedback-author">— Felipe Costa</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="faq-title">
+            <h2 id="faq-title" class="section-title">Dúvidas Comuns</h2>
+            <div class="faq-container">
+                <details class="faq-item">
+                    <summary>Preciso agendar com antecedência?</summary>
+                    <p>Recomendamos agendar para garantir seu horário preferido, mas também atendemos encaixes conforme a disponibilidade do dia.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Aceitam quais formas de pagamento?</summary>
+                    <p>Aceitamos Pix, Cartão de Crédito/Débito e Dinheiro. Pagando no Pix temos condições especiais!</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Vocês abrem aos domingos?</summary>
+                    <p>Funcionamos de Terça a Sábado. Domingos e Segundas estamos fechados para descanso da equipe.</p>
+                </details>
+            </div>
+        </section>
+
+        <div class="cta-final-container">
+            <a href="https://seu-link-de-agendamento.com.br" target="_blank" class="cta-final-box">
+                <h2 class="cta-final-title">Garanta seu Visual</h2>
+                <p class="cta-final-sub">Estamos prontos para te atender.</p>
+                <div class="cta-final-btn">Agendar Agora</div>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p>© 2026 Barbearia RL. Todos os direitos reservados.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+        }
+    </script>
+
+</body>
+</html>
